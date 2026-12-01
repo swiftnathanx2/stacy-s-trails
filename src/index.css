@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global page rules (were the <style> block in the old index.html) */
+@layer base {
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html {
+    font-size: 15px; /* every rem-based size (text, padding, margins) scales down 6% from the 16px default */
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #FAF7F5;
+    color: #3A2620;
+    font-family: Jost, system-ui, sans-serif;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid #B89B5E;
+    outline-offset: 2px;
+  }
+}
+
+/* Reusable classes. Inside @layer components, Tailwind utilities can still override them. */
+@layer components {
+  .glass { background: rgba(250,247,245,.62); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,.55); box-shadow: 0 10px 40px rgba(58,38,32,.08); }
+  .glass-dark { background: rgba(58,38,32,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.15); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.8rem; border-radius: 999px; font-weight: 400; letter-spacing: .04em; transition: all .25s; cursor: pointer; font-size: .92rem; }
+  .btn-primary { background: #7A0E28; color: #FAF7F5; }
+  .btn-primary:hover { background: #5f0a1f; }
+  .btn-ghost { border: 1px solid #7A0E28; color: #7A0E28; }
+  .btn-ghost:hover { background: #7A0E28; color: #FAF7F5; }
+  .chip { padding: .4rem .9rem; border-radius: 999px; border: 1px solid #D9CBBB; font-size: .82rem; cursor: pointer; transition: all .2s; background: transparent; }
+  .chip.on { background: #7A0E28; border-color: #7A0E28; color: #FAF7F5; }
+  .chip:hover:not(.on) { border-color: #7A0E28; }
+  .font-script { line-height: 1.1; font-weight: 400; }
+  .font-serif { font-weight: 500; line-height: 1.1; letter-spacing: -0.005em; }
+  .pimg { background-repeat: no-repeat; transition: transform .7s; }
+  .card:hover .pimg { transform: scale(1.05); }
+  .drawer { animation: slide .3s ease-out; }
+  .sheet { animation: up .3s ease-out; }
+}
+
+@keyframes slide { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes up { from { transform: translateY(100%); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
